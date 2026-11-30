@@ -57,7 +57,7 @@ if (Test-Path $seenFile) { $seen = @([System.IO.File]::ReadAllLines($seenFile, [
 $seenSet = New-Object 'System.Collections.Generic.HashSet[string]'
 foreach ($s in $seen) { [void]$seenSet.Add($s) }
 
-# 报告日期统一北京时间（runner 为 UTC，凌晨运行会错位一天）
+# Report dates use Beijing time (runner TZ is UTC; early-UTC runs would be off by one day)
 $bj = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId($today.ToUniversalTime(), 'China Standard Time')
 $stamp = $bj.ToString('yyyy-MM-dd HH:mm')
 $dateFile = $bj.ToString('yyyy-MM-dd')

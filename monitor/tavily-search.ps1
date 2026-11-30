@@ -36,7 +36,7 @@ for ($attempt = 1; $attempt -le 2; $attempt++) {
     Start-Sleep -Seconds 3
   }
 }
-# 报告日期统一北京时间（runner 为 UTC，凌晨运行会错位一天）
+# Report dates use Beijing time (runner TZ is UTC; early-UTC runs would be off by one day)
 $bj = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId((Get-Date).ToUniversalTime(), 'China Standard Time')
 $stamp = $bj.ToString('yyyy-MM-dd HH:mm')
 $dateFile = $bj.ToString('yyyy-MM-dd')
