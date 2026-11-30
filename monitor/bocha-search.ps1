@@ -57,8 +57,10 @@ if (Test-Path $seenFile) { $seen = @([System.IO.File]::ReadAllLines($seenFile, [
 $seenSet = New-Object 'System.Collections.Generic.HashSet[string]'
 foreach ($s in $seen) { [void]$seenSet.Add($s) }
 
-$stamp = $today.ToString('yyyy-MM-dd HH:mm')
-$dateFile = $today.ToString('yyyy-MM-dd')
+# 报告日期统一北京时间（runner 为 UTC，凌晨运行会错位一天）
+$bj = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId($today.ToUniversalTime(), 'China Standard Time')
+$stamp = $bj.ToString('yyyy-MM-dd HH:mm')
+$dateFile = $bj.ToString('yyyy-MM-dd')
 $allNew = @()
 $calls = 0
 $errors = @()

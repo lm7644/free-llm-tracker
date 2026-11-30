@@ -36,8 +36,10 @@ for ($attempt = 1; $attempt -le 2; $attempt++) {
     Start-Sleep -Seconds 3
   }
 }
-$stamp = (Get-Date).ToString('yyyy-MM-dd HH:mm')
-$dateFile = (Get-Date).ToString('yyyy-MM-dd')
+# 报告日期统一北京时间（runner 为 UTC，凌晨运行会错位一天）
+$bj = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId((Get-Date).ToUniversalTime(), 'China Standard Time')
+$stamp = $bj.ToString('yyyy-MM-dd HH:mm')
+$dateFile = $bj.ToString('yyyy-MM-dd')
 $allNew = @()
 foreach ($p in @($r.results)) {
   $u = [string]$p.url

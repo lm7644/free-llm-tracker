@@ -49,6 +49,8 @@ if (NEWS !== null) {
   if (!Array.isArray(NEWS.items) || NEWS.items.length < 1 || NEWS.items.length > 10) fail('NEWS 条数异常: ' + (NEWS.items && NEWS.items.length));
   NEWS.items.forEach((it, i) => {
     if (!it.title || !it.url || !/^https?:\/\//.test(it.url)) fail('NEWS 第 ' + (i + 1) + ' 条缺标题或链接');
+    // 外部自动收录的原文链接同样只允许 http(s)，防 javascript: 等伪协议注入
+    if (it.original && !/^https?:\/\//.test(it.original)) fail('NEWS 第 ' + (i + 1) + ' 条原文链接协议非法: ' + it.original);
   });
 }
 

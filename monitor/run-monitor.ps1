@@ -12,9 +12,12 @@ foreach ($d in @($storeDir, $reports)) { if (-not (Test-Path $d)) { New-Item -It
 $Utf8 = New-Object System.Text.UTF8Encoding($false)
 $srcJson = [System.IO.File]::ReadAllText((Join-Path $mon 'sources.json'), [System.Text.Encoding]::UTF8)
 $sources = $srcJson | ConvertFrom-Json
+# 报告日期统一北京时间：runner 系统时区是 UTC，凌晨运行（00:00-07:59 UTC）
+# 用 Get-Date 会把报告写进「前一天」的文件，与北京时间出刊日错位。
 $now = Get-Date
-$stamp = $now.ToString('yyyy-MM-dd HH:mm')
-$dateFile = $now.ToString('yyyy-MM-dd')
+$bj = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId($now.ToUniversalTime(), 'China Standard Time')
+$stamp = $bj.ToString('yyyy-MM-dd HH:mm')
+$dateFile = $bj.ToString('yyyy-MM-dd')
 
 function Normalize([string]$Text, [string]$Mode) {
   if ($Mode -eq 'html') {

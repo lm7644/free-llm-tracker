@@ -22,6 +22,17 @@ jobs:
       # 固定到 v4.2.2 提交，避免 tag 被移动的供应链风险
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
+      # 页面 diff 基线（monitor/store/）不入版本库，云端每次都是新环境——
+      # 不恢复基线则每次都算「首次基线」，diff 引擎永远检测不到变更。
+      # 用跨运行缓存持久化；restore-keys 保证分支缓存未命中时回退最近一次。
+      - name: Restore page-diff baseline cache
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684  # v4.2.3
+        with:
+          path: monitor/store
+          key: page-diff-store-${{ github.run_id }}
+          restore-keys: |
+            page-diff-store-
+
       - name: Run page diff monitor (13 official pages)
         shell: pwsh
         run: monitor/run-monitor.ps1 -WsRoot $env:GITHUB_WORKSPACE
@@ -59,6 +70,14 @@ jobs:
         shell: pwsh
         run: node monitor/build-assets.js
 
+      # 无论当日是否有内容变更都保存基线，供次日 diff 使用（run_id 保证键唯一）
+      - name: Save page-diff baseline cache
+        if: always()
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684  # v4.2.3
+        with:
+          path: monitor/store
+          key: page-diff-store-${{ github.run_id }}
+
       - name: Commit patrol results
         shell: pwsh
         run: |
@@ -67,7 +86,22 @@ jobs:
           git add app_template.html monitor/reports monitor/changes.xml feed.xml monitor/feed.xml index.html '大模型免费渠道全景表.html' '免费渠道种子表.csv'
           if (git diff --cached --quiet) { Write-Host 'no changes'; exit 0 }
           git commit -m 'daily patrol: refresh data, reports and feed'
-          git push
+          # 推送被拒（用户并行推送等）时 rebase 重试；派生产物冲突以模板重建解决
+          $pushed = $false
+          foreach ($i in 1..3) {
+            git push 2>&1 | ForEach-Object { Write-Host $_ }
+            if ($LASTEXITCODE -eq 0) { $pushed = $true; break }
+            git pull --rebase origin main
+            if ($LASTEXITCODE -ne 0) {
+              git rebase --abort
+              node monitor/build-assets.js
+              node monitor/validate-build.js
+              git add feed.xml monitor/feed.xml '免费渠道种子表.csv' index.html '大模型免费渠道全景表.html'
+              git -c core.editor=true rebase --continue
+            }
+            Start-Sleep -Seconds 5
+          }
+          if (-not $pushed) { Write-Error 'push failed after 3 attempts'; exit 1 }
 
       - name: Open alert issue on failure
         if: failure()

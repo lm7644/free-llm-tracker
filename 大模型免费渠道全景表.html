@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -666,6 +666,8 @@ const VER_OK=['官方','多方','用户一手'];
 let F={q:'',region:'all',kind:'all',sort:'cat'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+/* 外部自动收录的链接只允许 http(s)：esc 只防 HTML 注入，拦不住 javascript: 伪协议 */
+const safeUrl=u=>/^https?:\/\//i.test(String(u||''))?u:'#';
 const LOGO_RE=/^data:image\/(png|jpeg|webp|gif|x-icon|svg\+xml);base64,[A-Za-z0-9+/=]+$/;
 const hostOf=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
 function logo(g,n){
@@ -776,7 +778,7 @@ function rowHTML(d){
     '<div class="dt"><h3>限额</h3><p class="mono">'+esc(d.l||'—')+'</p></div>'+
     '<div class="dt"><h3>到期时间</h3><p>'+esc(d.e)+'</p></div>'+
     '<div class="dt"><h3>准入门槛</h3><p>'+esc(d.a||'—')+'</p></div>'+
-    (d.L&&d.L.length?'<div class="dt"><h3>来源与入口</h3><ul>'+d.L.map((l,i)=>'<li><a class="src" href="'+esc(l[1])+'" target="_blank" rel="noopener"><span class="src-no">'+String(i+1).padStart(2,'0')+'</span><span class="src-txt">'+esc(l[0])+'<span class="src-host">'+esc(hostOf(l[1])||'链接')+' ↗</span></span></a></li>').join('')+'</ul></div>':'')+
+    (d.L&&d.L.length?'<div class="dt"><h3>来源与入口</h3><ul>'+d.L.map((l,i)=>'<li><a class="src" href="'+esc(safeUrl(l[1]))+'" target="_blank" rel="noopener"><span class="src-no">'+String(i+1).padStart(2,'0')+'</span><span class="src-txt">'+esc(l[0])+'<span class="src-host">'+esc(hostOf(l[1])||'链接')+' ↗</span></span></a></li>').join('')+'</ul></div>':'')+
     (d.k?'<div class="riskline'+(/风险|勿|不|慎|未核实|不实|严禁/.test(d.k)?'':' ok')+'">'+esc(d.k)+'</div>':'')+
   '</div></div></div>';
 }
@@ -817,9 +819,9 @@ function newsRender(){
   document.getElementById('newsdate').textContent=NEWS.date+' · 北京时间 · 每日自动更新';
   document.getElementById('newslist').innerHTML=NEWS.items.map((it,i)=>
     '<li><span class="news-rank">'+String(i+1).padStart(2,'0')+'</span><div class="news-body">'+
-    '<div class="news-title"><a href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(it.title)+'</a></div>'+
+    '<div class="news-title"><a href="'+esc(safeUrl(it.url))+'" target="_blank" rel="noopener">'+esc(it.title)+'</a></div>'+
     (it.summary?'<p class="news-sum">'+esc(it.summary)+'</p>':'')+
-    '<div class="news-meta">'+esc(it.source||'AIHOT')+(it.original?' · <a href="'+esc(it.original)+'" target="_blank" rel="noopener">原文 ↗</a>':'')+'</div>'+
+    '<div class="news-meta">'+esc(it.source||'AIHOT')+(it.original?' · <a href="'+esc(safeUrl(it.original))+'" target="_blank" rel="noopener">原文 ↗</a>':'')+'</div>'+
     '</div></li>').join('');
   document.getElementById('newssrc').innerHTML='来源：<a href="'+esc(NEWS.link||'https://aihot.news')+'" target="_blank" rel="noopener">AIHOT 日报</a> · 标题与摘要经 AIHOT 精选改写，重要内容请回原文核对';
 }
@@ -880,7 +882,7 @@ function clearFilters(){
   render();
 }
 function deadRender(){
-  $('#deadlist').innerHTML=DATA.filter(d=>d.s==='dead').map(d=>'<li>'+logo(d.g,d.n)+'<b>'+esc(d.n)+'</b><span class="was">'+esc(d.q)+'</span><span class="vd">核实 '+esc(d.d)+' · '+esc(d.v)+' · <a href="'+esc(d.L[0][1])+'" target="_blank" rel="noopener">来源</a></span><span class="when">'+esc(d.e)+'</span></li>').join(''); $('#ovseaslist').innerHTML=DATA.filter(d=>d.c==='overseas').map(d=>'<li>'+logo(d.g,d.n)+'<b>'+esc(d.n)+'</b><span class="was">'+esc(d.q)+'</span><span class="vd">核实 '+esc(d.d)+' · '+esc(d.v)+' · <a href="'+esc(d.L[0][1])+'" target="_blank" rel="noopener">来源</a></span><span class="when">'+esc(d.e)+'</span></li>').join('');
+  $('#deadlist').innerHTML=DATA.filter(d=>d.s==='dead').map(d=>'<li>'+logo(d.g,d.n)+'<b>'+esc(d.n)+'</b><span class="was">'+esc(d.q)+'</span><span class="vd">核实 '+esc(d.d)+' · '+esc(d.v)+' · <a href="'+esc(safeUrl(d.L[0][1]))+'" target="_blank" rel="noopener">来源</a></span><span class="when">'+esc(d.e)+'</span></li>').join(''); $('#ovseaslist').innerHTML=DATA.filter(d=>d.c==='overseas').map(d=>'<li>'+logo(d.g,d.n)+'<b>'+esc(d.n)+'</b><span class="was">'+esc(d.q)+'</span><span class="vd">核实 '+esc(d.d)+' · '+esc(d.v)+' · <a href="'+esc(safeUrl(d.L[0][1]))+'" target="_blank" rel="noopener">来源</a></span><span class="when">'+esc(d.e)+'</span></li>').join('');
 }
 $('#q').addEventListener('input',e=>{F.q=e.target.value.trim();render()});
 $('#sortby').addEventListener('change',e=>{F.sort=e.target.value;render()});

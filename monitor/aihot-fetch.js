@@ -11,7 +11,9 @@ const root = path.resolve(__dirname, '..');
 const TPL = path.join(root, 'app_template.html');
 const UA = 'aihot-api/2.0.0';
 const DRY = process.argv.includes('--dry-run');
-const todayISO = (() => { const x = new Date(); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); })();
+// 统一北京时间口径：runner 为 UTC，凌晨运行（00:00-07:59 UTC）若按本地日期
+// 会把报告/核实日期写进「前一天」，与页面北京时间出刊日错位。
+const todayISO = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function getJSON(url) {
@@ -299,6 +301,7 @@ async function buildNews() {
     const endedIds = new Set((dealsData.ended || []).map(d => d && d.id).filter(Boolean));
     for (const d of DATA) {
       if (!d.ai || !endedIds.has(d.ai)) continue;
+      if (d.s === 'dead') continue; // 已移入历史区的不再每日重复刷新（否则下架备注逐日累积、核实日期被空转刷新）
       const idx = lines.findIndex(l => l.includes('"ai":' + JSON.stringify(d.ai)));
       if (idx < 0) continue;
       const dead = Object.assign({}, d, { s: 'dead', c: 'dead', t: '已停', e: '已结束（AIHOT 下架）', d: todayISO, k: (d.k || '') + '；' + todayISO + ' AIHOT 下架，移入历史区' });
