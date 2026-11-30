@@ -86,19 +86,26 @@ jobs:
           git add app_template.html monitor/reports monitor/changes.xml feed.xml monitor/feed.xml index.html '大模型免费渠道全景表.html' '免费渠道种子表.csv'
           if (git diff --cached --quiet) { Write-Host 'no changes'; exit 0 }
           git commit -m 'daily patrol: refresh data, reports and feed'
-          # 推送被拒（用户并行推送等）时 rebase 重试；派生产物冲突以模板重建解决
+          # 推送被拒（用户并行推送等）时：把本地提交暂存为补丁 → 对齐远端 main →
+          # 重新应用补丁（模板冲突时保留双方改动，派生产物一律重建）→ 校验后再推。
+          # 不用 pull --rebase：冲突中断后 rebase 状态难以在脚本里可靠恢复。
           $pushed = $false
           foreach ($i in 1..3) {
             git push 2>&1 | ForEach-Object { Write-Host $_ }
             if ($LASTEXITCODE -eq 0) { $pushed = $true; break }
-            git pull --rebase origin main
-            if ($LASTEXITCODE -ne 0) {
-              git rebase --abort
-              node monitor/build-assets.js
-              node monitor/validate-build.js
-              git add feed.xml monitor/feed.xml '免费渠道种子表.csv' index.html '大模型免费渠道全景表.html'
-              git -c core.editor=true rebase --continue
-            }
+            Write-Host "push rejected, attempt $i : realign with remote main"
+            git format-patch -1 HEAD -o $env:RUNNER_TEMP
+            if ($LASTEXITCODE -ne 0) { break }
+            $patch = (Get-ChildItem $env:RUNNER_TEMP -Filter '*.patch' | Sort-Object LastWriteTime | Select-Object -Last 1).FullName
+            git fetch origin main
+            git reset --hard origin/main
+            git apply --3way $patch
+            if ($LASTEXITCODE -ne 0) { Write-Error 'patch apply conflict (template edited on both sides), manual merge required'; exit 1 }
+            node monitor/build-assets.js
+            node monitor/validate-build.js
+            if ($LASTEXITCODE -ne 0) { Write-Error 'validate failed after realign'; exit 1 }
+            git add app_template.html monitor/reports monitor/changes.xml feed.xml monitor/feed.xml index.html '大模型免费渠道全景表.html' '免费渠道种子表.csv'
+            git commit -m 'daily patrol: refresh data, reports and feed'
             Start-Sleep -Seconds 5
           }
           if (-not $pushed) { Write-Error 'push failed after 3 attempts'; exit 1 }
