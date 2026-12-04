@@ -29,6 +29,12 @@ $daysLeft = [math]::Ceiling(($expiry - $today).TotalDays)
 if ($daysLeft -lt 1) { $daysLeft = 1 }
 $used = 0
 if (Test-Path $usageFile) { $used = @([System.IO.File]::ReadAllLines($usageFile) | Where-Object { $_.Trim() }).Count }
+# Cross-run cumulative counter (committed to repo): cloud runners start with a fresh
+# workspace, so the local-only usage log would reset the budget every run.
+$cumFile = Join-Path $mon 'bocha-used.txt'
+$cum = 0
+if (Test-Path $cumFile) { $cum = [int]([System.IO.File]::ReadAllText($cumFile, [System.Text.Encoding]::UTF8).Trim()) }
+$used = [math]::Max($used, $cum)
 $remaining = $budget.total - $used
 if ($remaining -le 0) { Write-Output ('BOCHA SKIP: budget exhausted (' + $used + '/' + $budget.total + ')'); exit 0 }
 $usedToday = 0
@@ -95,6 +101,7 @@ if ($seen.Count -gt 2000) { $seen = @($seen | Select-Object -Last 2000) }
 [System.IO.File]::WriteAllLines($seenFile, $seen, $Utf8)
 
 $used2 = $used + $calls
+[System.IO.File]::WriteAllText($cumFile, [string]$used2, $Utf8)
 Write-Output ('BOCHA calls=' + $calls + ' new=' + $allNew.Count + ' budget=' + $used2 + '/' + $budget.total + ' daysLeft=' + $daysLeft + ' allowanceToday=' + $allowance)
 foreach ($e in $errors) { Write-Output ('ERR ' + $e) }
 if ($allNew.Count -eq 0) { exit 0 }
