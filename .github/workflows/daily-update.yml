@@ -83,7 +83,8 @@ jobs:
         run: |
           git config user.name 'freellm-bot'
           git config user.email 'actions@users.noreply.github.com'
-          git add app_template.html monitor/reports monitor/changes.xml feed.xml monitor/feed.xml index.html '大模型免费渠道全景表.html' '免费渠道种子表.csv' monitor/bocha-used.txt
+          git add app_template.html monitor/reports monitor/changes.xml feed.xml monitor/feed.xml index.html '大模型免费渠道全景表.html' '免费渠道种子表.csv'
+          if (Test-Path monitor/bocha-used.txt) { git add monitor/bocha-used.txt }
           if (git diff --cached --quiet) { Write-Host 'no changes'; exit 0 }
           git commit -m 'daily patrol: refresh data, reports and feed'
           # 推送被拒（用户并行推送等）时：把本地提交暂存为补丁 → 对齐远端 main →
@@ -104,7 +105,8 @@ jobs:
             node monitor/build-assets.js
             node monitor/validate-build.js
             if ($LASTEXITCODE -ne 0) { Write-Error 'validate failed after realign'; exit 1 }
-            git add app_template.html monitor/reports monitor/changes.xml feed.xml monitor/feed.xml index.html '大模型免费渠道全景表.html' '免费渠道种子表.csv' monitor/bocha-used.txt
+            git add app_template.html monitor/reports monitor/changes.xml feed.xml monitor/feed.xml index.html '大模型免费渠道全景表.html' '免费渠道种子表.csv'
+            if (Test-Path monitor/bocha-used.txt) { git add monitor/bocha-used.txt }
             git commit -m 'daily patrol: refresh data, reports and feed'
             Start-Sleep -Seconds 5
           }
