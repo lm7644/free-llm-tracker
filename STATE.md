@@ -12,7 +12,7 @@
 | 在线表格 | ✅ https://lm7644.github.io/free-llm-tracker/ HTTP 200（**v4.2 已推送，commit 6773d87**，rebase 于 CI 巡查 294c00e 之上；v4.1 为 8861e67）；线上实测含 19.9 条目 + v4.2 changelog | 2026-11-12 push + live 内容标记 |
 | 内容为最新版 | ✅ v4.2 标记：新增「Qoder CN 专业版首月 19.9 元」双十一首购（官方活动页+定价页互证，可信度「官方」）；线上 feed.xml 135 条、CSV 200 | 2026-11-12 live GET + 内容解析 |
 | RSS feed | ✅ 线上 `/feed.xml`、`/monitor/feed.xml` 均 200、各 92 条（逐条 pubDate=各自核实日期）；`/monitor/changes.xml` 200（7 条变更日志） | 2026-11-06 本地 + 线上 GET + XML 条目校验 |
-| 页面数据 | ✅ 135 条 = 主表 111 + 海外存档 12 + 已停用 12（AIHOT 自动收录 42 条带 ai 标记「第三方」待复核 + Qoder 19.9 官方条目）；CSV/feed 135 条同源生成；**已推送上线（6773d87）**。两日 CI 巡查（f4086c2/294c00e）新增 4 条 aihot、下架 2 条（已停用 10→12）、NEWS 更新至 2026-11-12，已 rebase 合并重建 | 2026-11-12 node validate + build-assets + 无头渲染（主表 111 行、event 区 28 行、19.9 行可见）+ live 复核 |
+| 页面数据 | ✅ 135 条 = 主表 111 + 海外存档 12 + 已停用 12（AIHOT 自动收录 42 条带 ai 标记「第三方」 + Qoder 19.9 官方条目）；CSV/feed 135 条同源生成；**已推送上线（6773d87）**。两日 CI 巡查（f4086c2/294c00e）新增 4 条 aihot、下架 2 条（已停用 10→12）、NEWS 更新至 2026-11-12，已 rebase 合并重建 | 2026-11-12 node validate + build-assets + 无头渲染（主表 111 行、event 区 28 行、19.9 行可见）+ live 复核 |
 | Qoder 19.9 首购条目（v4.2） | ✅ 用户实测报料 → 官方双来源互证落库：专业版首月 19.9（原 59、含 2000 Credits、限量先到先得、次月恢复 59 自动续费）；高级版 169 首月合计 12000 Qwen 专属 Credits、年付 637.2 加赠 2000 同录；仅限从未付费 CN 个人账号首购，团队/企业/会员卡不适用；来源：docs.qoder.cn/events/purchase-offer + qoder.com.cn/pricing + 红星新闻 | 2026-11-12 WebFetch 官方页逐字核对 + 渲染实测 |
 | AIHOT 同步引擎 | ✅ monitor/aihot-fetch.js：free-tokens.data（turbo-stream v2 解码，HTML 内嵌流兜底）+ 日报 API；分层去重（URL/产品级品牌+关键词/相似度/周期额度）；首跑 53 条→新增 38、跳过 15、下架 0；CI 已加步骤（重建前）与模板提交；两路全挂才非零退出 | 2026-11-10 dry-run 审查 + 实跑 + validate |
 | 每日十大AI新闻 | ✅ 模板 NEWS 占位 + newsRender()；日报 2026-11-10 原生 10 条（不足时 7 天精选补足逻辑已验证：11-09 日报 6 条补 4）；rank 01-10、标题链 AIHOT 日报、9 条原文链接、署名提示 | 2026-11-10 浏览器 DOM 实测 |
@@ -34,7 +34,7 @@
 2. 搜狗公众号关键词：monitor/sogou-search.ps1（每天轮换 2 词）——仅本地（Actions 海外 IP 验证码风险未验证）
 3. Tavily 广域发现：monitor/tavily-search.ps1——需 TAVILY_KEY（仓库 Secret 已配置，CI 已验证生效）
 4. 博查中文：monitor/bocha-search.ps1——需 BOCHA_KEY（已配置），预算节奏制
-5. AIHOT 同步：monitor/aihot-fetch.js——匿名接口无需 key，Token羊毛去重合并 + 十大新闻；**唯一自动入表引擎**（第三方待复核标记 + 每日审计报告兜底）；2026-11-10 接入并进 CI
+5. AIHOT 同步：monitor/aihot-fetch.js——匿名接口无需 key，Token羊毛去重合并 + 十大新闻；**唯一自动入表引擎**（第三方来源标记 + 每日审计报告兜底）；2026-11-10 接入并进 CI
 6. 极致了账号监控：monitor/dajiala.ps1——tier 分层轮转（tier1 每日固定 + tier2 每日轮 1），约 ¥0.42/天；**本地可选，未接入 Actions，2026-11-05 起因最低充值 ¥200 暂停**
 
 - 监控账号优先级依据（2026-11-04 全量扫描 5 号近 10 篇文章）：赛博禅心（发文最频、时效最强，TRAE 限免/AGI Bar 免费 Kimi 均为其独家）＞ 阿枫科技（羊毛密度最高：Qoder/讯飞 10 亿/LibTV）＞ 阿虚同学（平台风险警告 + CodeArts/OfficeAce 新羊毛独家）＞ 莫理（讯飞首发）＞ 阿川同学（WorkBuddy 接微信独家，阅读量最大）。LibTV 被三家同时报道属正常冗余。
@@ -131,7 +131,7 @@
 ## 待办与边界（含依据）
 
 - 极致了账号监控：**用户决策事项**（付费约 ¥1.12/天；免费替代 wewe-rss 有微信读书风控；未决策前不进每日巡查）
-- AIHOT 自动收录 38 条：**待人工复核**（全部「第三方」，明细见 monitor/reports/2026-11-10-aihot.md；复核后才可升级可信度；跳过名单 15 条也在报告里，误判需人工入表）
+- AIHOT 自动收录 38 条：**第三方来源**（全部「第三方」，明细见 monitor/reports/2026-11-10-aihot.md；复核后才可升级可信度；跳过名单 15 条也在报告里，误判需人工入表）
 - AIHOT 使用条款：个人/公益非商业 + 署名免费；**商业产品、公开镜像、批量公开 redistribution 需书面授权**（agent@virxact.com）——本项目若转向商业用途须先取得授权
 - 博查免费额度领取状态：需用户在控制台确认（API 403 曾实测，用户修复后已通）
 - 云端搜狗：未启用（海外 IP 验证码风险，未验证）

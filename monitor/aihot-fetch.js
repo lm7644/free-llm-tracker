@@ -1,7 +1,7 @@
 // AIHOT 同步引擎：抓取 aihot.news 的 Token羊毛清单与每日日报，合并进 DATA / NEWS。
 // 匿名只读接口，无需 key；UA 按官方要求用 aihot-api/2.0.0，单 IP ≤60 次/分钟（本脚本每次运行 3 个请求）。
 // 用法：node monitor/aihot-fetch.js [--dry-run]
-// 约定：自动收录条目带 ai:<dealId> 标记、可信度固定「第三方」（待人工复核后才可升级）；
+// 约定：自动收录条目带 ai:<dealId> 标记、可信度固定「第三方」（人工核实后才可升级）；
 //       命中去重的跳过并写入报告，不自动改写人工维护的条目。
 const fs = require('fs');
 const vm = require('vm');
@@ -214,7 +214,7 @@ function mapDeal(deal) {
     l: (deal.label || '以厂商页面为准') + (deal.validity ? '；' + deal.validity : ''),
     u: (deal.appliesTo ? deal.appliesTo + '。' : '') + '入口：' + deal.url,
     e, a: access,
-    k: tags + 'AIHOT 自动收录（证据标注：' + (deal.evidence === 'official' ? '官方页面' : '客户端实测') + '），待本站人工复核' + (deal.note ? '；' + deal.note : ''),
+    k: tags + 'AIHOT 自动收录（证据标注：' + (deal.evidence === 'official' ? '官方页面' : '客户端实测') + '）' + (deal.note ? '；' + deal.note : ''),
     s, v: '第三方',
     d: String(deal.verifiedAt || todayISO).slice(0, 10),
     L: [['AIHOT Token羊毛', 'https://aihot.news/free-tokens'], [deal.evidence === 'official' ? '厂商页面（经 AIHOT 核实）' : '来源页', deal.url]],
@@ -313,11 +313,11 @@ async function buildNews() {
       // 手维护的末条可能不带行尾逗号，补上，否则与插入的首条连成非法语法
       const prev = lines[insertAt - 1].replace(/\s+$/, '');
       if (!prev.endsWith(',') && !prev.endsWith('[')) lines[insertAt - 1] = prev + ',';
-      lines.splice(insertAt, 0, '/* ===== AIHOT 自动收录（第三方待复核，ai 字段为来源 dealId） ===== */', ...added.map(d => JSON.stringify(mapDeal(d)) + ','));
+      lines.splice(insertAt, 0, '/* ===== AIHOT 自动收录（第三方来源，ai 字段为来源 dealId） ===== */', ...added.map(d => JSON.stringify(mapDeal(d)) + ','));
     }
     block = lines.join('\n');
     report.push('## Token羊毛合并', '', '- 抓取 ' + dealsData.deals.length + ' 条；新增 ' + added.length + '，刷新 ' + updated.length + '，去重跳过 ' + skipped.length + '，下架 ' + ended.length, '');
-    if (added.length) report.push('### 新增（可信度=第三方，待人工复核）', '', ...added.map(d => '- [' + d.provider + '] ' + d.title + ' — ' + d.url), '');
+    if (added.length) report.push('### 新增（可信度=第三方）', '', ...added.map(d => '- [' + d.provider + '] ' + d.title + ' — ' + d.url), '');
     if (updated.length) report.push('### 刷新（此前自动收录）', '', ...updated.map(t => '- ' + t), '');
     if (skipped.length) report.push('### 去重跳过（如属误判请人工入表）', '', ...skipped, '');
     if (ended.length) report.push('### 下架移入历史区', '', ...ended.map(t => '- ' + t), '');
