@@ -6,7 +6,7 @@
     <atom:link href="https://lm7644.github.io/free-llm-tracker/feed.xml" rel="self" type="application/rss+xml"/>
     <description>每条渠道含免费内容、限额、到期、来源链接与各自核实日期；口径为「单条核实日期」，不用单日覆盖全表。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>智谱开放平台 bigmodel</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
@@ -401,15 +401,15 @@ Changelog：https://docs.together.ai/docs/changelog]]></description>
       <title>Chutes.ai</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/Chutes.ai</guid>
-      <pubDate>Thu, 29 Oct 2026 00:00:00 GMT</pubDate>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
       <category>海外难以直连（存档）</category>
-      <description><![CDATA[免费内容：每日 200 次免费
-限额：00:00 UTC 重置；需先充值 5 美元解锁免费档
+      <description><![CDATA[免费内容：原「每日 200 次免费」口径已无法证实：2026-12-07 官网首页为纯按量付费（充值余额按 token/GPU 秒计费），未见免费档说明
+限额：以官网 pricing 页为准；原「充值 $5 解锁每日 200 次」未获现行页面证实
 使用方式：chutes.ai 充值 $5 → 拿 key → OpenAI 兼容
 到期：长期政策
 门槛：充值 $5
 分类：海外难以直连（存档） / 地区：海外
-核实日期：2026-10-29（可信度：第三方）
+核实日期：2026-12-07（可信度：第三方）
 来源：
 官网：https://chutes.ai]]></description>
     </item>
@@ -1104,18 +1104,18 @@ GitHub：https://github.com/chaitin/MonkeyCode
 帮助中心：https://zh.accio.com/wow/doc-help-center.html]]></description>
     </item>
     <item>
-      <title>Agent2API（签到聚合工具）</title>
+      <title>Agent2API（AI 路由网关 + 签到聚合）</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
-      <guid isPermaLink="false">free-llm-tracker/Agent2API（签到聚合工具）</guid>
-      <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="false">free-llm-tracker/Agent2API（AI 路由网关 + 签到聚合）</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
       <category>每日签到 · 领额度</category>
-      <description><![CDATA[免费内容：开源工具：把 17 类 AI 平台已登录账号聚合为统一 OpenAI 兼容网关，内置签到中心支持一键/定时批量签到（WorkBuddy、小浣熊、AutoClaw、Qoder CN、KukuAI、CodeArts、OfficeAce 等）
+      <description><![CDATA[免费内容：开源 AI 路由网关 + Agent 客户端接管：复用各家客户端登录态，一个 base_url 统一 OpenAI/Anthropic/生图接口，多账号选路、签到中心（一键/定时批量）、余额与请求报表；提供商能力插件化（50+ 家），AGPL-3.0 许可
 限额：工具本身免费开源（Windows 桌面版 / Docker）
 使用方式：github.com/aimod-cc/Agent2API → Releases 下载桌面版或 Docker 部署 → 导入各平台已登录账号 → 签到中心配置定时
 到期：长期（开源项目）
 门槛：自部署 + 各平台账号凭证
 分类：每日签到 · 领额度 / 地区：国内
-核实日期：2026-11-04（可信度：第三方）
+核实日期：2026-12-07（可信度：官方）
 来源：
 GitHub：https://github.com/aimod-cc/Agent2API]]></description>
     </item>
@@ -1839,7 +1839,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>超算互联网新用户领 1 亿 Token</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/超算互联网新用户领 1 亿 Token</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 GMT</pubDate>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
       <category>限时活动 / 羊毛</category>
       <description><![CDATA[免费内容：活动期间首次注册的新用户，在 SCNet 客户端「新人专享」入口领取，每个新账号限领一次。赠送额度优先消耗，用完后自动扣减现金余额。
 限额：≈¥60；到账后 30 天
@@ -1847,7 +1847,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：至 2026-12-31（以厂商页面为准）
 门槛：需实名
 分类：限时活动 / 羊毛 / 地区：国内
-核实日期：2026-11-13（可信度：第三方）
+核实日期：2026-12-07（可信度：官方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://www.scnet.cn/home/subject/double11/index.html]]></description>
@@ -2247,15 +2247,15 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>Devin Desktop 免费用 SWE-2 Flash Medium</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/Devin Desktop 免费用 SWE-2 Flash Medium</guid>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
       <category>限时活动 / 羊毛</category>
-      <description><![CDATA[免费内容：免费账号可在 Devin Desktop 或 Devin CLI 中选择 SWE-2 Flash Medium，用于代码编写、审查和开发任务。免费档提供少量 Agent 额度，具体用量与免费截止以客户端为准。
+      <description><![CDATA[免费内容：免费账号可在 Devin Desktop 或 Devin CLI 中选择 SWE-2 Flash Medium，官方定价表标注 Free（免费档可用，High/Max 需付费）。另 SWE-2.1 自助套餐限免至 2026-12-08（太平洋时间），其后 $0.50/1M 输入、$2.50/1M 输出至 2027-01-30。
 限额：免费
 使用方式：SWE-2 Flash Medium；High 和 Max 需付费套餐，不含 Devin 云端会话及其他模型。入口：https://docs.devin.ai/desktop/models
-到期：至 2026-12-04（以厂商页面为准）
+到期：SWE-2 Flash Medium 免费档长期（官方定价表）；SWE-2.1 限免至 2026-12-08
 门槛：仅限客户端
 分类：限时活动 / 羊毛 / 地区：国内
-核实日期：2026-11-27（可信度：第三方）
+核实日期：2026-12-07（可信度：官方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://docs.devin.ai/desktop/models]]></description>
@@ -2485,15 +2485,15 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>七牛云免费调用 Nemotron 3 Ultra</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/七牛云免费调用 Nemotron 3 Ultra</guid>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
       <category>官方 API 免费层</category>
-      <description><![CDATA[免费内容：在七牛云控制台创建 API Key，调用 nvidia/nemotron-3-ultra-550b-a55b0-free，输入和输出均为 0 元。未实名的新用户从首次使用起可试用 24 小时，之后须实名才能继续调用。
+      <description><![CDATA[免费内容：在七牛云 AI 模型广场调用 nvidia/nemotron-3-ultra-550b-a55b0-free，官方标注「免费调用，不计费」。另有新用户 300 万全模型免费额度资源包与 Conatus 融合模型限免（至 12-31，认证用户每日 1 亿 Token）。
 限额：免费
 使用方式：仅 Nemotron 3 Ultra 550B A55B 免费版。入口：https://www.qiniu.com/ai/models
 到期：长期有效
 门槛：需实名
 分类：官方 API 免费层 / 地区：国内
-核实日期：2026-11-24（可信度：第三方）
+核实日期：2026-12-07（可信度：官方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://www.qiniu.com/ai/models]]></description>
@@ -2502,7 +2502,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>UCloud 星图新客领 25 元算力金</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/UCloud 星图新客领 25 元算力金</guid>
-      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
       <category>限时活动 / 羊毛</category>
       <description><![CDATA[免费内容：新客实名后领取星力卡，每人限领、限兑一张。卡密发到注册邮箱，在星图兑换后抵扣模型调用费。名额先到先得，超出可用额度按平台价格计费。
 限额：¥25；以星力卡兑换页为准
@@ -2510,7 +2510,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：以星力卡兑换页为准
 门槛：需实名
 分类：限时活动 / 羊毛 / 地区：国内
-核实日期：2026-11-22（可信度：第三方）
+核实日期：2026-12-07（可信度：官方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://www.ucloud.cn/site/active/astraflow-credit]]></description>
@@ -2638,15 +2638,15 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>Qoder 国内版限时免费用 HungerG</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/Qoder 国内版限时免费用 HungerG</guid>
-      <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
-      <category>限时活动 / 羊毛</category>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <category>已停用历史区</category>
       <description><![CDATA[免费内容：个人账号更新到最新版 Qoder 国内版或 Qoder 国内版 IDE，选择 HungerG 即可。零积分也能用，调用 HungerG 不扣积分。每个账号有每日使用上限，具体次数以客户端为准。到上限后等次日恢复，当天无法用积分继续。其他模型按各自规则计费。北京时间 11 月 30 日 24 点结束，之后按官方公布的费率扣积分。
 限额：免费
 使用方式：Qoder 国内版及其 IDE 中的 HungerG。入口：https://docs.qoder.cn/events/hungerg-free
-到期：至 2026-11-30（以厂商页面为准）
+到期：已于 2026-11-30 24:00 结束
 门槛：仅限客户端
-分类：限时活动 / 羊毛 / 地区：国内
-核实日期：2026-11-26（可信度：第三方）
+分类：已停用历史区 / 地区：国内
+核实日期：2026-12-07（可信度：官方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://docs.qoder.cn/events/hungerg-free]]></description>
@@ -2706,15 +2706,15 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>千问办公限时免费用 MiniMax M3.1 Flash</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/千问办公限时免费用 MiniMax M3.1 Flash</guid>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
-      <category>限时活动 / 羊毛</category>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <category>已停用历史区</category>
       <description><![CDATA[免费内容：千问办公个人版（含免费版）和企业标准版用户，无需报名，在网页、桌面端或钉钉电脑端选择带「限免」标识的 MiniMax M3.1 Flash。仅文本推理不扣积分，联网搜索、图片和音视频等附加能力仍可能扣积分。欠费账户无法调用，高峰期可能排队。
 限额：免费
 使用方式：MiniMax M3.1 Flash 的文本推理。入口：https://docs.qwenwork.cn/activity/minimax-m3-1-flash-free
-到期：至 2026-12-02（以厂商页面为准）
+到期：已于 2026-12-02 23:59 结束
 门槛：仅限客户端
-分类：限时活动 / 羊毛 / 地区：国内
-核实日期：2026-11-27（可信度：第三方）
+分类：已停用历史区 / 地区：国内
+核实日期：2026-12-07（可信度：官方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://docs.qwenwork.cn/activity/minimax-m3-1-flash-free]]></description>
