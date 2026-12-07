@@ -161,15 +161,16 @@ Qoder 接入文档：https://api-docs.deepseek.com/zh-cn/quick_start/agent_integ
       <guid isPermaLink="false">free-llm-tracker/书生 InternLM 开放平台</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
       <category>官方 API 免费层</category>
-      <description><![CDATA[免费内容：免费 API 调用
+      <description><![CDATA[免费内容：官方对所有用户开放一定额度免费 API（官方发布稿明示）；第三方口径每月约 9000 万 token；更高额度可提交申请
 限额：10 RPM；密钥 6 个月有效
-使用方式：intern-ai.org.cn 实名 → 领取密钥
+使用方式：internlm.intern-ai.org.cn/api/tokens 邮箱注册（免绑卡）→ 创建 API Key；OpenAI 与 Anthropic 双协议端点
 到期：密钥 6 个月后需换
 门槛：实名
 分类：官方 API 免费层 / 地区：国内
-核实日期：2026-12-07（可信度：第三方）
+核实日期：2026-12-07（可信度：官方）
 来源：
-开放平台：https://intern-ai.org.cn]]></description>
+官方发布稿（免费API明示）：https://www.shlab.org.cn/news/5444298
+API密钥入口：https://internlm.intern-ai.org.cn/api/tokens]]></description>
     </item>
     <item>
       <title>硅基流动 SiliconFlow</title>
@@ -402,14 +403,14 @@ Changelog：https://docs.together.ai/docs/changelog]]></description>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/Chutes.ai</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
-      <category>海外难以直连（存档）</category>
-      <description><![CDATA[免费内容：原「每日 200 次免费」口径已无法证实：2026-12-07 官网首页为纯按量付费（充值余额按 token/GPU 秒计费），未见免费档说明
+      <category>已停用历史区</category>
+      <description><![CDATA[免费内容：原「充值 $5 解锁每日 200 次免费」已失效：官方定价页 FAQ 明确「We do not offer a free tier at this time」，月度套餐已停售，现为纯按量付费（充值余额按 token/GPU 秒计费）
 限额：以官网 pricing 页为准；原「充值 $5 解锁每日 200 次」未获现行页面证实
 使用方式：chutes.ai 充值 $5 → 拿 key → OpenAI 兼容
-到期：长期政策
+到期：免费档已取消（2026-12-07 官方定价页直核）
 门槛：充值 $5
-分类：海外难以直连（存档） / 地区：海外
-核实日期：2026-12-07（可信度：第三方）
+分类：已停用历史区 / 地区：海外
+核实日期：2026-12-07（可信度：官方）
 来源：
 官网：https://chutes.ai]]></description>
     </item>
@@ -2544,10 +2545,11 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：以厂商页面为准
 门槛：注册登录
 分类：限时活动 / 羊毛 / 地区：国内
-核实日期：2026-12-07（可信度：第三方）
+核实日期：2026-12-07（可信度：多方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
-厂商页面（经 AIHOT 核实）：https://www.rev.ai/pricing]]></description>
+厂商页面（经 AIHOT 核实）：https://www.rev.ai/pricing
+第三方评测（raitly）：https://raitly.com/tool/rev-ai-speech-to-text-api]]></description>
     </item>
     <item>
       <title>哔哩哔哩 Index-Translate 免费图文翻译接口</title>
