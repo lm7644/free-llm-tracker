@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>大模型免费渠道全景表（全量 170 条，逐条核实日期）</title>
+    <title>大模型免费渠道全景表（全量 172 条，逐条核实日期）</title>
     <link>https://lm7644.github.io/free-llm-tracker/</link>
     <atom:link href="https://lm7644.github.io/free-llm-tracker/feed.xml" rel="self" type="application/rss+xml"/>
     <description>每条渠道含免费内容、限额、到期、来源链接与各自核实日期；口径为「单条核实日期」，不用单日覆盖全表。</description>
@@ -2839,6 +2839,40 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://www.agenta.ai/pricing]]></description>
+    </item>
+    <item>
+      <title>华为云码道新用户送 300 积分</title>
+      <link>https://lm7644.github.io/free-llm-tracker/</link>
+      <guid isPermaLink="false">free-llm-tracker/华为云码道新用户送 300 积分</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <category>限时活动 / 羊毛</category>
+      <description><![CDATA[免费内容：新用户注册华为云码道代码智能体后获得 300 积分。个人体验版的活动积分用完后，模型调用会停止。
+限额：300 积分（暂无适用的积分单独售价，暂不折价）；自发放之日起 30 天内有效
+使用方式：码道内置模型，如 Kimi K3.1 Pro、GLM-5.3-Flash、DeepSeek V4.1 Flash。入口：https://support.huaweicloud.com/wtsnew-codeartsagent/index.html
+到期：至 2026-12-31（以厂商页面为准）
+门槛：注册登录
+分类：限时活动 / 羊毛 / 地区：国内
+核实日期：2026-12-28（可信度：第三方）
+来源：
+AIHOT Token羊毛：https://aihot.news/free-tokens
+厂商页面（经 AIHOT 核实）：https://support.huaweicloud.com/wtsnew-codeartsagent/index.html]]></description>
+    </item>
+    <item>
+      <title>七牛云 Conatus 每天免费用 1 亿 Token</title>
+      <link>https://lm7644.github.io/free-llm-tracker/</link>
+      <guid isPermaLink="false">free-llm-tracker/七牛云 Conatus 每天免费用 1 亿 Token</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <category>每日签到 · 领额度</category>
+      <description><![CDATA[免费内容：登录七牛云并完成实名认证，符合风控要求即可创建 API Key 调用 qiniu/conatus-free，无需另行申请或签到。每天免费使用 1 亿 Token，输入、输出及缓存命中的输入都计入。同一账号下所有密钥共享额度，北京时间每天零点重置，不结转。用完即停止，不扣余额、不切换付费模型。单笔充值超过 100 元可提高上限，免费档无需充值。
+限额：免费（每天 1 亿 Token，输入和输出共用）
+使用方式：七牛云 Conatus Free（qiniu/conatus-free）。入口：https://www.qiniu.com/ai/free-models/conatus-2026
+到期：至 2026-12-31（以厂商页面为准）
+门槛：需实名
+分类：每日签到 · 领额度 / 地区：国内
+核实日期：2026-12-28（可信度：第三方）
+来源：
+AIHOT Token羊毛：https://aihot.news/free-tokens
+厂商页面（经 AIHOT 核实）：https://www.qiniu.com/ai/free-models/conatus-2026]]></description>
     </item>
   </channel>
 </rss>
