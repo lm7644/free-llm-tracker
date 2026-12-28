@@ -1,8 +1,12 @@
-// AIHOT 同步引擎：抓取 aihot.news 的 Token羊毛清单与每日日报，合并进 DATA / NEWS。
+// AIHOT 同步引擎：抓取 aihot.news 的 Token羊毛清单（free-tokens.md 开放接口）与每日日报，合并进 DATA / NEWS。
 // 匿名只读接口，无需 key；UA 按官方要求用 aihot-api/2.0.0，单 IP ≤60 次/分钟（本脚本每次运行 3 个请求）。
+// 2026-12-28 改造：官方封禁网页自用数据端点（.data 返回 403 use_open_interfaces），
+//   改用官方指定开放入口 https://aihot.news/free-tokens.md（Markdown 清单）；
+//   /api/v1/* 强制压缩协商（不带 Accept-Encoding 返回 406），请求统一显式声明 gzip/br。
 // 用法：node monitor/aihot-fetch.js [--dry-run]
 // 约定：自动收录条目带 ai:<dealId> 标记、可信度固定「第三方」（人工核实后才可升级）；
-//       命中去重的跳过并写入报告，不自动改写人工维护的条目。
+//       命中去重的跳过并写入报告，不自动改写人工维护的条目；
+//       已人工升级（官方/多方）的条目刷新时保留人工结论（可信度/核实日期/来源链接/分类/有效期/复核备注）。
 const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
@@ -16,11 +20,16 @@ const DRY = process.argv.includes('--dry-run');
 const todayISO = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function getJSON(url) {
+// 官方开放接口强制压缩协商：显式声明 Accept-Encoding（node fetch/undici 自动解压 gzip/br/deflate）。
+// 403 use_open_interfaces = 误用了网页自用端点；406 = 压缩协商缺失。两者都给出明确指引而不是裸状态码。
+async function getText(url, accept) {
   for (let attempt = 0; ; attempt++) {
     let res;
     try {
-      res = await fetch(url, { headers: { 'User-Agent': UA, 'Accept': 'application/json' }, signal: AbortSignal.timeout(25000) });
+      res = await fetch(url, {
+        headers: { 'User-Agent': UA, 'Accept': accept || '*/*', 'Accept-Encoding': 'gzip, deflate, br' },
+        signal: AbortSignal.timeout(25000)
+      });
     } catch (e) {
       if (attempt === 0) { await sleep(3000); continue; }
       throw new Error(url + ' 网络失败: ' + e.message);
@@ -30,72 +39,118 @@ async function getJSON(url) {
       console.warn('429 限流，等待 ' + wait + 's 重试'); await sleep(wait * 1000); continue;
     }
     if (res.status >= 500 && attempt === 0) { await sleep(3000); continue; }
+    if (res.status === 403) {
+      const body = await res.text().catch(() => '');
+      if (body.includes('use_open_interfaces')) {
+        throw new Error(url + ' HTTP 403：官方已封禁该端点，请改用开放入口（Token羊毛 https://aihot.news/free-tokens.md ，日报 /api/v1/dailies/latest）');
+      }
+      throw new Error(url + ' HTTP 403');
+    }
+    if (res.status === 406) throw new Error(url + ' HTTP 406：官方接口要求压缩协商（Accept-Encoding: gzip/br）');
     if (!res.ok) throw new Error(url + ' HTTP ' + res.status);
-    return res.json();
+    return res.text();
   }
 }
+async function getJSON(url) {
+  return JSON.parse(await getText(url, 'application/json'));
+}
 
-// React Router single-fetch 的 turbo-stream v2 扁平数组解码（常量与标签对齐 turbo-stream@2.4.1）
-function decodeTurboStream(flat) {
-  const cache = new Array(flat.length), done = new Array(flat.length).fill(false);
-  function hydrate(i) {
-    switch (i) {
-      case -1: case -7: return undefined;
-      case -2: return NaN;
-      case -3: return -Infinity;
-      case -4: return -0;
-      case -5: return null;
-      case -6: return Infinity;
+// ---------- 解析官方 free-tokens.md 开放清单 ----------
+// 结构：## 每天都能领 / 每周都能领 / 每月都能领 / 其他福利 → ### 活动标题 + 「- 字段：值」行；
+//       ## 已截止或撤下的活动 → 「- 日期 时间（北京时间） · 类型 · 标题」（无 deal id，按标题匹配）；
+//       ## 免费额度更新记录 → 同上行格式但带活动详情 URL。
+// deal id 从「活动详情」URL 的 #deal- 后缀提取，与旧 .data 接口的 id 同源（可无缝续刷）。
+function parseFreeTokensMd(md) {
+  const deals = [], ended = [], updates = [];
+  let section = null, cur = null;
+  const flush = () => {
+    if (!cur) return;
+    const f = cur.fields;
+    const detailUrl = f['活动详情'] || '';
+    const idm = /#deal-([a-z0-9-]+)/i.exec(detailUrl);
+    const gate = f['门槛'] || '';
+    const verify = f['核实'] || '';
+    const appliesRaw = f['能用在'] || '';
+    // 「能用在」尾段（最后一个「；」后）常为模型名清单；排除「不含/不抵/以…为准」类说明段
+    const segs = appliesRaw.split('；').map(s => s.trim()).filter(Boolean);
+    const lastSeg = segs.length > 1 ? segs[segs.length - 1] : '';
+    const models = lastSeg && !/^(不含|不抵|不支持|不)|以.+为准/.test(lastSeg) ? lastSeg.split('、').map(s => s.trim()).filter(Boolean) : [];
+    const title = cur.title;
+    let kind = cur.kind;
+    if (kind === 'other') {
+      if (/每天|每日/.test(title)) kind = 'daily';
+      else if (/每周/.test(title)) kind = 'weekly';
+      else if (/每月|每 ?30 ?天/.test(title)) kind = 'monthly';
+      else if (/限时|限免/.test(title)) kind = 'limited';
+      else if (/新用户|新人|新客|注册|实名|首次|试用|体验|激活|学生|送|领/.test(title)) kind = 'once';
+      else kind = 'free';
     }
-    if (done[i]) return cache[i];
-    const v = flat[i];
-    if (v === null || typeof v !== 'object') { done[i] = true; return cache[i] = v; }
-    if (Array.isArray(v)) {
-      if (typeof v[0] === 'string') {
-        const [t, b, c] = v;
-        let out;
-        switch (t) {
-          case 'D': out = new Date(b); break;
-          case 'U': out = String(new URL(b)); break;
-          case 'B': out = BigInt(b); break;
-          case 'R': out = new RegExp(b, c); break;
-          case 'S': out = new Set(v.slice(1).map(hydrate)); break;
-          case 'M': { const m = new Map(); for (let k = 1; k < v.length; k += 2) m.set(hydrate(v[k]), hydrate(v[k + 1])); out = m; break; }
-          case 'N': { const o = Object.create(null); for (const key of Object.keys(b)) o[hydrate(Number(key.slice(1)))] = hydrate(b[key]); out = o; break; }
-          case 'E': out = new Error(b); break;
-          default: throw new Error('未知 turbo-stream 标签: ' + t);
-        }
-        done[i] = true; return cache[i] = out;
+    const endsm = /(\d{4}-\d{2}-\d{2})/.exec(f['截止'] || '');
+    const vm2 = /(\d{4}-\d{2}-\d{2})/.exec(verify);
+    deals.push({
+      id: idm ? idm[1] : null,
+      title, kind,
+      provider: f['提供方'] || '',
+      url: f['去领'] || '',
+      label: f['能领多少'] || '',
+      detail: f['怎么领'] || '',
+      appliesTo: appliesRaw,
+      models,
+      tags: gate ? gate.split('、').map(s => s.trim()).filter(Boolean) : [],
+      validity: f['有效期'] || '',
+      endsAt: endsm ? endsm[1] : null,
+      verifiedAt: vm2 ? vm2[1] : null,
+      evidence: /官方/.test(verify) ? 'official' : 'client',
+      apiSupport: /^支持/.test(f['API 调用'] || ''),
+      studentOnly: /学生/.test(title + gate),
+      realName: /实名/.test(gate),
+      clientOnly: /仅电脑端|仅客户端|仅限客户端/.test(gate),
+      note: ''
+    });
+    cur = null;
+  };
+  for (const raw of String(md).split('\n')) {
+    const line = raw.trim();
+    const h2 = /^## (.+)$/.exec(line);
+    if (h2) {
+      flush();
+      const t = h2[1];
+      section = /每天都能领/.test(t) ? 'daily' : /每周都能领/.test(t) ? 'weekly' : /每月都能领/.test(t) ? 'monthly'
+        : /其他福利/.test(t) ? 'other' : /已截止或撤下/.test(t) ? 'ended' : /更新记录/.test(t) ? 'updates' : null;
+      continue;
+    }
+    const h3 = /^### (.+)$/.exec(line);
+    if (h3) {
+      flush();
+      if (section && section !== 'ended' && section !== 'updates') cur = { title: h3[1].trim(), kind: section, fields: {} };
+      continue;
+    }
+    if (cur && /^- ([^：]+)：(.*)$/.test(line)) {
+      const m = /^- ([^：]+)：(.*)$/.exec(line);
+      cur.fields[m[1].trim()] = m[2].trim();
+      continue;
+    }
+    if ((section === 'ended' || section === 'updates') && /^- /.test(line)) {
+      const m = /^- (\d{4}-\d{2}-\d{2}) [\d:]+（北京时间） · (.+?) · (.+)$/.exec(line);
+      if (!m) continue;
+      if (section === 'ended') ended.push({ date: m[1], reason: m[2].trim(), title: m[3].trim() });
+      else {
+        const um = /^(.*?)\s+(https?:\/\/\S+)$/.exec(m[3]);
+        updates.push({ date: m[1], type: m[2].trim(), title: um ? um[1] : m[3], url: um ? um[2] : '' });
       }
-      const arr = []; done[i] = true; cache[i] = arr;
-      for (let k = 0; k < v.length; k++) if (v[k] !== -1) arr[k] = hydrate(v[k]);
-      return arr;
     }
-    const obj = {}; done[i] = true; cache[i] = obj;
-    for (const key of Object.keys(v)) obj[hydrate(Number(key.slice(1)))] = hydrate(v[key]);
-    return obj;
   }
-  return hydrate(0);
+  flush();
+  return { deals, ended, updates };
 }
 
 async function fetchDeals() {
-  // 首选 React Router .data 接口；失败时回退到页面 HTML 里 streamController.enqueue 的流式载荷
-  try {
-    const flat = await getJSON('https://aihot.news/free-tokens.data');
-    const data = decodeTurboStream(flat)['free-tokens'].data;
-    if (!Array.isArray(data.deals)) throw new Error('deals 不是数组');
-    return data;
-  } catch (e) {
-    console.warn('.data 接口失败（' + e.message + '），回退解析页面内嵌数据');
-    const res = await fetch('https://aihot.news/free-tokens', { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(25000) });
-    if (!res.ok) throw new Error('free-tokens 页面 HTTP ' + res.status);
-    const html = await res.text();
-    const chunks = [...html.matchAll(/streamController\.enqueue\(("(?:[^"\\]|\\.)*")\)/g)].map(m => JSON.parse(m[1]));
-    if (!chunks.length) throw new Error('页面中找不到内嵌数据');
-    const data = decodeTurboStream(JSON.parse(chunks.join('')))['free-tokens'].data;
-    if (!Array.isArray(data.deals)) throw new Error('deals 不是数组');
-    return data;
-  }
+  const md = await getText('https://aihot.news/free-tokens.md', 'text/markdown, text/plain, */*');
+  const data = parseFreeTokensMd(md);
+  if (!data.deals.length) throw new Error('free-tokens.md 解析出 0 条活动（官方清单结构可能又改版，需人工检查）');
+  const bad = data.deals.filter(d => !d.id || !d.url);
+  if (bad.length > data.deals.length / 2) throw new Error('free-tokens.md 过半条目缺 id/领取链接，疑似结构改版');
+  return data;
 }
 
 // ---------- 从模板提取 DATA（与 build-assets.js 同一口径） ----------
@@ -158,10 +213,20 @@ function stripBrands(s, brands) {
   for (const b of brands) out = out.split(b).join('');
   return normText(out);
 }
-function dedup(deal, DATA) {
+function dedup(deal, DATA, claimedIds) {
   const url = normURL(deal.url);
   for (const d of DATA) {
     if (d.ai && d.ai === deal.id) return { action: 'update', entry: d };
+  }
+  // 官方会改 deal id（如 astudio-daily-100 → iflytek-astudio-daily-100）：
+  // URL 或标题精确命中已有自动条目时视为同一活动，刷新并迁移 ai 标记，避免旧条目数据陈旧。
+  // 同一落地页可能被多个活动共用（如面壁 OCR 与 V4.7 同链接）：
+  // 已被本批其他活动按 id 精确认领的条目不得被迁移抢占，否则会覆盖掉另一活动的数据。
+  for (const d of DATA) {
+    if (!d.ai || d.s === 'dead') continue;
+    if (claimedIds && claimedIds.has(d.ai) && d.ai !== deal.id) continue;
+    if ((d.L || []).some(l => normURL(l[1]) === url)) return { action: 'update', entry: d, migrate: true };
+    if (normText(d.n) === normText(deal.title)) return { action: 'update', entry: d, migrate: true };
   }
   for (const d of DATA) {
     if ((d.L || []).some(l => normURL(l[1]) === url)) return { action: 'skip', rule: 'URL 相同', entry: d };
@@ -197,20 +262,25 @@ const INTL = new Set(['cloudflare', 'elevenlabs', 'zed', 'fal', 'nace', 'opencod
 function mapDeal(deal) {
   const kind = deal.kind;
   const student = !!deal.studentOnly;
-  const c = student ? 'student' : (kind === 'daily' || kind === 'monthly' || kind === 'weekly') ? 'signin' : kind === 'limited' ? 'event' : kind === 'free' ? 'api' : 'event';
+  const api = deal.apiSupport !== false; // 旧数据无该字段时按支持处理
+  const c = student ? 'student' : (kind === 'daily' || kind === 'monthly' || kind === 'weekly') ? 'signin'
+    : kind === 'limited' ? 'event' : kind === 'free' ? (api ? 'api' : 'chat') : (api ? 'api' : 'event');
   const t = student ? '学生' : { daily: '每日', weekly: '每周', monthly: '每月', once: '一次性', limited: '限时', free: '永久' }[kind] || '信息';
-  const s = kind === 'limited' ? 'event' : 'active';
+  const ends = deal.endsAt ? String(deal.endsAt).slice(0, 10) : null;
+  // 清单仍在列但截止时间已过的，直接按已停处理（防御官方清单更新滞后）
+  const expired = ends && ends < todayISO;
+  const s = expired ? 'dead' : kind === 'limited' ? 'event' : 'active';
   const brands = brandsOf(deal.provider + ' ' + deal.title);
   let r = 'c';
   for (const b of brands) if (INTL.has(b)) r = 'i';
-  const ends = deal.endsAt ? String(deal.endsAt).slice(0, 10) : null;
-  const e = ends ? '至 ' + ends + '（以厂商页面为准）' : (deal.validity || (kind === 'free' ? '长期有效' : '以厂商页面为准'));
+  const e = expired ? '已于 ' + ends + ' 截止（AIHOT 清单口径）'
+    : ends ? '至 ' + ends + '（以厂商页面为准）' : (deal.validity || (kind === 'free' ? '长期有效' : '以厂商页面为准'));
   const tags = (deal.tags || []).length ? '限制：' + deal.tags.join('、') + '。' : '';
   const access = [deal.realName ? '需实名' : '', deal.clientOnly ? '仅限客户端' : '', student ? '学生认证' : ''].filter(Boolean).join(' + ') || '注册登录';
   return {
-    n: deal.title, p: deal.provider, g: '', r, c,
+    n: deal.title, p: deal.provider, g: '', r, c: expired ? 'dead' : c,
     m: (deal.models || []).map(m => typeof m === 'string' ? m : (m && m.name) || '').filter(Boolean).join(' / '),
-    q: deal.detail, t,
+    q: deal.detail, t: expired ? '已停' : t,
     l: (deal.label || '以厂商页面为准') + (deal.validity ? '；' + deal.validity : ''),
     u: (deal.appliesTo ? deal.appliesTo + '。' : '') + '入口：' + deal.url,
     e, a: access,
@@ -219,6 +289,33 @@ function mapDeal(deal) {
     d: String(deal.verifiedAt || todayISO).slice(0, 10),
     L: [['AIHOT Token羊毛', 'https://aihot.news/free-tokens'], [deal.evidence === 'official' ? '厂商页面（经 AIHOT 核实）' : '来源页', deal.url]],
     ai: deal.id
+  };
+}
+
+// ---------- 人工结论保护 ----------
+// 已人工升级（v=官方/多方）的自动条目：刷新事实字段，但保留人工核实的可信度、核实日期、
+// 来源链接、分类/区域/有效期/状态与复核备注，自动刷新永不回退人工结论。
+const MANUAL_NOTE = /；\d{4}-\d{2}-\d{2}[^；]*复核[^；]*/g;
+function mergeProtected(mapped, old) {
+  const notes = (old.k || '').match(MANUAL_NOTE) || [];
+  const out = Object.assign({}, mapped);
+  out.k = mapped.k + notes.join('');
+  if (old.v && old.v !== '第三方') {
+    out.v = old.v;
+    out.d = old.d;           // 人工直核日期
+    out.L = old.L;           // 人工替换过的权威来源链接
+    out.c = old.c; out.r = old.r; out.e = old.e; out.s = old.s;
+    if (old.g) out.g = old.g;
+  }
+  return out;
+}
+
+// AIHOT 撤下/截止清单只有标题（无 deal id）：规范化后精确或包含匹配（短标题不做包含，防误伤）
+function endedTitleMatcher(ended) {
+  const titles = (ended || []).map(e => e && normText(e.title)).filter(Boolean);
+  return n => {
+    const x = normText(n);
+    return titles.some(t => t === x || (t.length >= 8 && (x.includes(t) || t.includes(x))));
   };
 }
 
@@ -265,29 +362,40 @@ async function buildNews() {
 }
 
 // ---------- 主流程 ----------
-(async () => {
+async function main() {
   const tpl = fs.readFileSync(TPL, 'utf8');
   const { DATA, start, end } = extractDATA(tpl);
-  const report = ['# AIHOT 同步 ' + todayISO, '', '来源：https://aihot.news/free-tokens （匿名接口，UA ' + UA + '）', ''];
+  const report = ['# AIHOT 同步 ' + todayISO, '', '来源：https://aihot.news/free-tokens.md （官方开放接口，UA ' + UA + '）', ''];
   const warns = [];
   let dealsData = null, newsResult = null;
 
   try { dealsData = await fetchDeals(); } catch (e) { warns.push('Token羊毛抓取失败：' + e.message); }
   try { newsResult = await buildNews(); } catch (e) { warns.push('每日日报抓取失败：' + e.message); }
 
-  const added = [], updated = [], skipped = [], ended = [];
+  const added = [], updated = [], skipped = [], ended = [], gone = [];
   let block = tpl.slice(start, end);
   if (dealsData) {
     const lines = block.split('\n');
+    const activeIds = new Set(dealsData.deals.map(d => d.id).filter(Boolean));
+    // 预认领：本批清单里按 id 精确对应已有条目的活动，其条目不得被其他活动经 URL/标题迁移抢占
+    const claimedIds = new Set();
+    for (const deal of dealsData.deals) {
+      if (deal && deal.id && DATA.some(d => d.ai === deal.id)) claimedIds.add(deal.id);
+    }
     for (const deal of dealsData.deals) {
       if (!deal || !deal.id || !deal.title || !deal.url) continue;
-      const verdict = dedup(deal, DATA);
+      const verdict = dedup(deal, DATA, claimedIds);
       if (verdict.action === 'update') {
-        const mapped = mapDeal(deal);
-        const idx = lines.findIndex(l => l.includes('"ai":' + JSON.stringify(deal.id)));
+        const old = verdict.entry;
+        if (old.s === 'dead') { // 已入历史区的不自动复活（AIHOT 重新上架须人工确认）
+          skipped.push('- 「' + deal.title + '」→ 已在历史区，不自动复活（如确已恢复请人工改回）');
+          continue;
+        }
+        const mapped = mergeProtected(mapDeal(deal), old);
+        const idx = lines.findIndex(l => l.includes('"ai":' + JSON.stringify(old.ai)));
         if (idx >= 0) {
           lines[idx] = JSON.stringify(mapped) + ',';
-          updated.push(deal.title);
+          updated.push(deal.title + (verdict.migrate ? '（deal id 迁移：' + old.ai + ' → ' + deal.id + '）' : ''));
         }
         continue;
       }
@@ -297,16 +405,22 @@ async function buildNews() {
       }
       added.push(deal);
     }
-    // AIHOT 已下架的自动条目 → 移入已停用历史区
-    const endedIds = new Set((dealsData.ended || []).map(d => d && d.id).filter(Boolean));
+    // AIHOT 明确撤下/截止的活动 → 按标题匹配自动条目，移入已停用历史区
+    const titleHit = endedTitleMatcher(dealsData.ended);
     for (const d of DATA) {
-      if (!d.ai || !endedIds.has(d.ai)) continue;
-      if (d.s === 'dead') continue; // 已移入历史区的不再每日重复刷新（否则下架备注逐日累积、核实日期被空转刷新）
+      if (!d.ai || d.s === 'dead') continue; // 已移入历史区的不再每日重复刷新
+      if (!titleHit(d.n)) continue;
       const idx = lines.findIndex(l => l.includes('"ai":' + JSON.stringify(d.ai)));
       if (idx < 0) continue;
       const dead = Object.assign({}, d, { s: 'dead', c: 'dead', t: '已停', e: '已结束（AIHOT 下架）', d: todayISO, k: (d.k || '') + '；' + todayISO + ' AIHOT 下架，移入历史区' });
       lines[idx] = JSON.stringify(dead) + ',';
       ended.push(d.n);
+    }
+    // 不在活跃清单、也未列入撤下名单的自动条目：不自动改状态（官方可能只是整理清单），列出供人工复核
+    for (const d of DATA) {
+      if (!d.ai || d.s === 'dead' || activeIds.has(d.ai) || titleHit(d.n)) continue;
+      if (dealsData.deals.some(x => dedup(x, [d]).action === 'update')) continue; // id 漂移已迁移的不再列
+      gone.push('- ' + d.n + '（ai:' + d.ai + '，可信度 ' + d.v + '）');
     }
     if (added.length) {
       const insertAt = lines.length - 1; // 闭合 "];" 前
@@ -321,6 +435,7 @@ async function buildNews() {
     if (updated.length) report.push('### 刷新（此前自动收录）', '', ...updated.map(t => '- ' + t), '');
     if (skipped.length) report.push('### 去重跳过（如属误判请人工入表）', '', ...skipped, '');
     if (ended.length) report.push('### 下架移入历史区', '', ...ended.map(t => '- ' + t), '');
+    if (gone.length) report.push('### 已不在 AIHOT 活跃清单（未自动改状态，建议人工复核是否过期）', '', ...gone, '');
   }
 
   let out = tpl.slice(0, start) + block + tpl.slice(end);
@@ -342,4 +457,9 @@ async function buildNews() {
     console.log('SYNC OK：模板已更新，报告 ' + path.relative(root, reportPath));
   }
   if (warns.length && !dealsData && !newsResult) process.exit(1); // 两路全挂才让 CI 失败开告警
-})().catch(e => { console.error('SYNC FAIL: ' + e.message); process.exit(1); });
+}
+
+if (require.main === module) {
+  main().catch(e => { console.error('SYNC FAIL: ' + e.message); process.exit(1); });
+}
+module.exports = { parseFreeTokensMd, mapDeal, mergeProtected, dedup, endedTitleMatcher, normURL, normText, extractDATA, todayISO };

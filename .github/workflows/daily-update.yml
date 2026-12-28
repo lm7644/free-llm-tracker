@@ -53,6 +53,30 @@ jobs:
         shell: pwsh
         run: node monitor/aihot-fetch.js
 
+      # 单路抓取失败时脚本仍会成功退出（另一路有产出就不阻断巡查），
+      # 但连续多日静默降级曾导致羊毛数据停更近一周无人察觉——这里把警告同步到告警 issue。
+      - name: Surface AIHOT sync warnings
+        if: always()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          $date = (Get-Date).ToUniversalTime().AddHours(8).ToString('yyyy-MM-dd')
+          $rp = "monitor/reports/$date-aihot.md"
+          if (-not (Test-Path $rp)) { Write-Host 'no aihot report today'; exit 0 }
+          $text = [IO.File]::ReadAllText($rp)
+          $i = $text.IndexOf('## 警告')
+          if ($i -lt 0) { Write-Host 'no warnings'; exit 0 }
+          $warn = $text.Substring($i).Trim()
+          Write-Host $warn
+          $open = gh issue list --state open --search 'daily patrol failed in:title' --json number --jq '.[0].number'
+          if ($open) {
+            gh issue comment $open --body "AIHOT sync warning ${date}:`n`n$warn"
+          } else {
+            gh issue create --title "daily patrol failed $date (AIHOT sync degraded)" --body "AIHOT 同步降级（巡查未中断）：`n`n$warn`n`n运行日志：$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+          }
+
       - name: Rebuild app HTML from template + logos
         shell: pwsh
         run: |
