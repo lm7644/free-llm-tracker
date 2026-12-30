@@ -6,7 +6,7 @@
     <atom:link href="https://lm7644.github.io/free-llm-tracker/feed.xml" rel="self" type="application/rss+xml"/>
     <description>每条渠道含免费内容、限额、到期、来源链接与各自核实日期；口径为「单条核实日期」，不用单日覆盖全表。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>智谱开放平台 bigmodel</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
@@ -1551,7 +1551,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>秒悟免费版每天登录领 500 积分</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/秒悟免费版每天登录领 500 积分</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <category>每日签到 · 领额度</category>
       <description><![CDATA[免费内容：免费版每天首次登录获赠 500 积分，可在秒悟的应用内调用模型。例如 DeepSeek V4.1 Flash 每千输入 Token 扣 2 积分、每千输出扣 8 积分。
 限额：500 积分（每天 · 暂无适用的积分单独售价，暂不折价）；领取后 7 天
@@ -1559,7 +1559,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：领取后 7 天
 门槛：注册登录
 分类：每日签到 · 领额度 / 地区：国内
-核实日期：2026-12-29（可信度：第三方）
+核实日期：2026-12-30（可信度：第三方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://docs.meoo.com/pricing]]></description>
@@ -1721,7 +1721,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>蚂蚁百灵每月 1 日送 10 元抵扣券</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/蚂蚁百灵每月 1 日送 10 元抵扣券</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <category>每日签到 · 领额度</category>
       <description><![CDATA[免费内容：每月 1 日向已使用百灵新计费平台的计费账户发 10 元 Token 抵扣券（当月有效、不结转；月中升级次月 1 日起发），新用户注册另送 20 元券。需完成支付宝账号绑定后获取密钥，同时兼容 OpenAI 与 Anthropic 协议，默认限流 2 QPS。约合 Ling-3.2-flash 781 万 Token。
 限额：¥10（每月 · 面值）；当月有效
@@ -1729,7 +1729,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：当月有效
 门槛：需实名
 分类：每日签到 · 领额度 / 地区：国内
-核实日期：2026-12-29（可信度：第三方）
+核实日期：2026-12-30（可信度：第三方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/billing-upgrade/]]></description>
@@ -1942,7 +1942,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>Qoder 新人 300 Credits 加两周 Pro</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/Qoder 新人 300 Credits 加两周 Pro</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <category>限时活动 / 羊毛</category>
       <description><![CDATA[免费内容：在 Qoder CN 官网注册后，首次登录国内版客户端可获 2 周 Pro 试用及 300 Credits；2 周试用期内每日北京时间 10:00 后还可在桌面端、手机端或 IDE 另领 100 通用 Credits（领取后 30 天有效）。额度支持全家桶客户端，不能当 API 使用。
 限额：300 Credits（暂无适用的Credits单独售价，暂不折价）；试用期 2 周
@@ -1950,7 +1950,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：试用期 2 周
 门槛：注册登录
 分类：限时活动 / 羊毛 / 地区：国内
-核实日期：2026-12-29（可信度：第三方）
+核实日期：2026-12-30（可信度：第三方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://docs.qoder.cn/product-overview/billing-description]]></description>
@@ -1993,7 +1993,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>腾讯云 TokenHub 语言与多模态各送 100 万 Token</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/腾讯云 TokenHub 语言与多模态各送 100 万 Token</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <category>官方 API 免费层</category>
       <description><![CDATA[免费内容：开通 TokenHub 后，在模型广场或开通管理勾选领取（首次调用也可自动领），语言与多模态理解模型提供 100 万 Token 体验包（1 年有效）。每主账号每模型限领一次，仅抵同名默认推理服务（自建服务独立计费），未开后付费自动停止。文档另注主账号下共享额度，实际以控制台展示为准。
 限额：免费（语言与多模态理解模型各送 100 万 Token）；领取后 1 年
@@ -2001,7 +2001,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：至 2026-12-31（以厂商页面为准）
 门槛：需实名
 分类：官方 API 免费层 / 地区：国内
-核实日期：2026-12-29（可信度：第三方）
+核实日期：2026-12-30（可信度：第三方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://cloud.tencent.com/document/product/1823/130053]]></description>
@@ -2027,7 +2027,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>秒悟新用户首月 5000 积分</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/秒悟新用户首月 5000 积分</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <category>限时活动 / 羊毛</category>
       <description><![CDATA[免费内容：免费版新用户首月获得 5000 积分，可在秒悟使用模型生成应用。例如 DeepSeek V4.1 Flash 每千输入 Token 扣 2 积分、每千输出扣 8 积分；输入和输出共同消耗。
 限额：5000 积分（暂无适用的积分单独售价，暂不折价）；首月有效
@@ -2035,7 +2035,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：首月有效
 门槛：注册登录
 分类：限时活动 / 羊毛 / 地区：国内
-核实日期：2026-12-29（可信度：第三方）
+核实日期：2026-12-30（可信度：第三方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://docs.meoo.com/pricing]]></description>
@@ -2046,7 +2046,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <guid isPermaLink="false">free-llm-tracker/微信小程序送 10 亿 Token 与 10 万张生图</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
       <category>限时活动 / 羊毛</category>
-      <description><![CDATA[免费内容：在微信公众平台报名，每个小程序账号限领一次。12 月 24 日起，只有小程序基础库、小程序调用的云函数或云托管、云开发控制台可抵扣赠额。其他来源改扣套餐额度，无可用套餐额度或模型未启用时调用失败。生图需手动切至 hy-image-v3.5-preview。赠额耗尽后，只有资源点套餐可继续抵扣。
+      <description><![CDATA[免费内容：在微信公众平台报名，每个小程序账号限领一次。生成文本时，单次输入不能超过 5 万 Token，超出会触发风控并暂停使用。仅小程序基础库、小程序调用的云函数或云托管、云开发控制台可用赠额。其他来源改扣套餐额度，模型未启用或套餐无法抵扣时调用失败。生图需手动切至 hy-image-v3.5-preview。生文赠额用完后仅资源点套餐可抵扣，生图赠额用完后套餐不能抵扣。
 限额：10 亿 Token（仅限产品内使用，不按 API 官方价折价）；资源包自申请成功起 6 个月有效
 使用方式：生文：hy4-flash、hy4、DeepSeek V4.1 Flash／1017；生图：hy-image-v3.5-preview（文生图、图生图）；Hy4 flash、DeepSeek V4.1 Flash 1017。入口：https://docs.cloudbase.net/ai/ai-inspire-plan
 到期：至 2026-12-31（以厂商页面为准）
@@ -2199,7 +2199,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <guid isPermaLink="false">free-llm-tracker/LiveKit 每月送 2.50 美元模型推理额度</guid>
       <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
       <category>每日签到 · 领额度</category>
-      <description><![CDATA[免费内容：Build 免费档通过 LiveKit Inference 调用文本、语音识别、语音合成和实时语音模型，支持 SDK 接入。额度用尽后停止新请求，不产生超额费用。另送的 1,000 分钟 Agent 托管时长不等于模型推理时长。约合 DeepSeek V4.1 Flash 2721 万 Token。
+      <description><![CDATA[免费内容：Build 免费档通过 LiveKit Inference 调用文本、语音识别、语音合成和实时语音模型，支持 SDK 接入。额度用尽后停止新请求，不产生超额费用。另送的 1,000 分钟 Agent 托管时长不等于模型推理时长。约合 DeepSeek V4.1 Flash 2717 万 Token。
 限额：≈¥17（每月 · 2.5 美元，按模型榜汇率）；每月 1 日刷新，未用额度不结转
 使用方式：LiveKit Inference 支持的模型，如 Gemma 4 31B、DeepSeek V4.1 Flash、GPT-6.1 Sol、Gemini 4 Hydrogen、Deepgram Flux、Cartesia Sonic 3.6、Gemini Transcribe Live 1、AssemblyAI TTS 1.1；自带厂商 API Key 的插件费用不抵扣；DeepSeek V4 Pro、Kimi K2.6、Gemini 3.8 Flash、GPT-6.1 Terra、GPT-6 Sol、GPT-6 Luna、GPT-5.6 Luna、GPT-5.6 Sol、GPT-5.6 Terra、Deepgram Nova-3、Fish Audio S2.1 Pro、AssemblyAI Universal-3.6 Pro Streaming、Rime Coda、Rime Prism、GPT Realtime 2.1、Gemini 3.8 Live、Gemini 4 Neon、Microsoft MAI-Voice-2。入口：https://livekit.com/pricing
 到期：每月 1 日刷新，未用额度不结转
@@ -2316,7 +2316,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>华为云码道免费版每日签到领 50 积分</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/华为云码道免费版每日签到领 50 积分</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <category>每日签到 · 领额度</category>
       <description><![CDATA[免费内容：在码道的“活动福利”点击“每日领取”，网页端、小程序、桌面端和 IDE 均可参与。积分用完后停止调用。旧 Token 套餐需先切到积分制，已订购的旧积分套餐当前周期按原套餐规格。
 限额：50 积分（每天 · 暂无适用的积分单独售价，暂不折价）；当日领取当日有效
@@ -2324,7 +2324,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：至 2026-12-31（以厂商页面为准）
 门槛：注册登录
 分类：每日签到 · 领额度 / 地区：国内
-核实日期：2026-12-29（可信度：第三方）
+核实日期：2026-12-30（可信度：第三方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0004.html]]></description>
@@ -2555,7 +2555,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>哔哩哔哩 Index-Translate 免费图文翻译接口</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/哔哩哔哩 Index-Translate 免费图文翻译接口</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <category>官方 API 免费层</category>
       <description><![CDATA[免费内容：官方开放 Index-Translate-35B-A3B 公网推理接口，无需注册，可用于文字和图片翻译。兼容 OpenAI 接口，地址为 https://index-translate.bilibili.com/v1。
 限额：免费（免费调用，次数以官方为准）
@@ -2563,7 +2563,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：长期有效
 门槛：注册登录
 分类：官方 API 免费层 / 地区：国内
-核实日期：2026-12-29（可信度：第三方）
+核实日期：2026-12-30（可信度：第三方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://index-translate.bilibili.com/site/home.html]]></description>
@@ -2572,7 +2572,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>海绵音乐每天登录领 100 积分</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/海绵音乐每天登录领 100 积分</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <category>每日签到 · 领额度</category>
       <description><![CDATA[免费内容：App 和网页各自发放每日登录积分，余额互通。官方条款列新用户每天 200 积分。写歌默认生成两首，扣 10 积分，改编或做同款默认扣 5 积分。每次有效分享另送 50 积分，每天最多 5 次，分享积分 3 个月后过期。
 限额：100 积分（每天 · 暂无适用的积分单独售价，暂不折价）；按积分条款，登录积分次日凌晨 5 点清零
@@ -2580,7 +2580,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：按积分条款，登录积分次日凌晨 5 点清零
 门槛：注册登录
 分类：每日签到 · 领额度 / 地区：国内
-核实日期：2026-12-29（可信度：第三方）
+核实日期：2026-12-30（可信度：第三方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://www.haimian.com/]]></description>
@@ -2606,7 +2606,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>小红书 dots3-note Preview 免费调用</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/小红书 dots3-note Preview 免费调用</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <category>官方 API 免费层</category>
       <description><![CDATA[免费内容：在 Dots 开放平台用手机号登录并创建 API Key。单个密钥默认每分钟 60 次请求、150 万 Token。恢复收费前，官方会在官网和开放平台提前告知。
 限额：免费（当前免费体验，暂未公布截止日）
@@ -2614,7 +2614,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：长期有效
 门槛：注册登录
 分类：官方 API 免费层 / 地区：国内
-核实日期：2026-12-29（可信度：第三方）
+核实日期：2026-12-30（可信度：第三方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://dots.ai/platform/docs]]></description>
@@ -2623,7 +2623,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>小米 MiMo 三款 V2.5 语音合成模型限时免费</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/小米 MiMo 三款 V2.5 语音合成模型限时免费</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <category>限时活动 / 羊毛</category>
       <description><![CDATA[免费内容：用小米 MiMo 开放平台账号创建普通接口密钥，即可调用语音合成、音色克隆和音色设计模型。三款模型分别按每账号每分钟 100 次请求、1000 万 Token 限流。其他模型和联网服务按各自价格计费。
 限额：免费（三款语音合成模型限时免费）
@@ -2631,7 +2631,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：以厂商页面为准
 门槛：注册登录
 分类：限时活动 / 羊毛 / 地区：国内
-核实日期：2026-12-29（可信度：第三方）
+核实日期：2026-12-30（可信度：第三方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go]]></description>
@@ -2742,7 +2742,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>PhanthyWork 体验版每 30 天发 3000 积分</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/PhanthyWork 体验版每 30 天发 3000 积分</guid>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <category>每日签到 · 领额度</category>
       <description><![CDATA[免费内容：使用中国大陆手机号注册并完成短信验证后，免费套餐每 30 天发放 3,000 积分。发放时间按个人周期计算。登录桌面端并通过设备奖励资格核验后即可使用。每天打开已登录的桌面端，自动签到获得的 300 积分另算。
 限额：3000 积分（每月 · 暂无适用的积分单独售价，暂不折价）；按个人周期每 30 天发放
@@ -2750,7 +2750,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：按个人周期每 30 天发放
 门槛：仅限客户端
 分类：每日签到 · 领额度 / 地区：国内
-核实日期：2026-12-28（可信度：第三方）
+核实日期：2026-12-30（可信度：第三方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://code.phanthy.com/token-plan]]></description>
@@ -2759,7 +2759,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>ScaleDown 12 月限免五款专用模型</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/ScaleDown 12 月限免五款专用模型</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <category>限时活动 / 羊毛</category>
       <description><![CDATA[免费内容：官方文档说明 12 月自助注册创建 API 密钥即可免费使用五款专用解码模型（分类、字段提取、工具调用、长文摘要、上下文压缩），无需绑卡；定价页另标注新账户赠送 5000 万 Token 起步额度，具体可用限额以控制台为准。
 限额：免费（免费额度以控制台为准）
@@ -2767,7 +2767,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：至 2026-12-31（以厂商页面为准）
 门槛：注册登录
 分类：限时活动 / 羊毛 / 地区：国内
-核实日期：2026-12-29（可信度：第三方）
+核实日期：2026-12-30（可信度：第三方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://docs.scaledown.ai/introduction]]></description>
@@ -2776,7 +2776,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>LandingAI 新用户领 1000 文档识别积分</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/LandingAI 新用户领 1000 文档识别积分</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <category>官方 API 免费层</category>
       <description><![CDATA[免费内容：新账号自动进入 Explore 档，获 1000 积分，官网体验台和模型接口共用。以 DPT-3 Pro 处理典型商务文档为例，标准档约 1.5 积分一页，这份额度约可处理 660 页。用完后可按需购买积分。
 限额：≈¥67（10 美元，按模型榜汇率）；注册后 90 天
@@ -2784,7 +2784,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：注册后 90 天
 门槛：注册登录
 分类：官方 API 免费层 / 地区：国内
-核实日期：2026-12-29（可信度：第三方）
+核实日期：2026-12-30（可信度：第三方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://landing.ai/pricing-agentic-apis]]></description>
@@ -2793,7 +2793,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>VLM Run 新用户送 10 美元</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/VLM Run 新用户送 10 美元</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <category>官方 API 免费层</category>
       <description><![CDATA[免费内容：新账号自动获得一次性 10 美元余额，无需绑卡。Starter 每分钟最多 10 次请求，可用 Orion 2 的视觉接口处理文档、图片和视频。赠额用完后请先看账户余额和价目表。
 限额：≈¥67（10 美元，按模型榜汇率）
@@ -2801,7 +2801,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：以厂商页面为准
 门槛：注册登录
 分类：官方 API 免费层 / 地区：国内
-核实日期：2026-12-29（可信度：第三方）
+核实日期：2026-12-30（可信度：第三方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://vlm.run/pricing]]></description>
@@ -2844,7 +2844,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>华为云码道新用户送 300 积分</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/华为云码道新用户送 300 积分</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <category>限时活动 / 羊毛</category>
       <description><![CDATA[免费内容：新用户注册华为云码道代码智能体后获得 300 积分。个人体验版的活动积分用完后，模型调用会停止。
 限额：300 积分（暂无适用的积分单独售价，暂不折价）；自发放之日起 30 天内有效
@@ -2852,7 +2852,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：至 2026-12-31（以厂商页面为准）
 门槛：注册登录
 分类：限时活动 / 羊毛 / 地区：国内
-核实日期：2026-12-29（可信度：第三方）
+核实日期：2026-12-30（可信度：第三方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://support.huaweicloud.com/wtsnew-codeartsagent/index.html]]></description>
@@ -2861,7 +2861,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
       <title>七牛云 Conatus 每天免费用 1 亿 Token</title>
       <link>https://lm7644.github.io/free-llm-tracker/</link>
       <guid isPermaLink="false">free-llm-tracker/七牛云 Conatus 每天免费用 1 亿 Token</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <category>每日签到 · 领额度</category>
       <description><![CDATA[免费内容：登录七牛云并完成实名认证，符合风控要求即可创建 API Key 调用 qiniu/conatus-free，无需另行申请或签到。每天免费使用 1 亿 Token，输入、输出及缓存命中的输入都计入。同一账号下所有密钥共享额度，北京时间每天零点重置，不结转。用完即停止，不扣余额、不切换付费模型。单笔充值超过 100 元可提高上限，免费档无需充值。
 限额：免费（每天 1 亿 Token，输入和输出共用）
@@ -2869,7 +2869,7 @@ AIHOT Token羊毛：https://aihot.news/free-tokens
 到期：至 2026-12-31（以厂商页面为准）
 门槛：需实名
 分类：每日签到 · 领额度 / 地区：国内
-核实日期：2026-12-29（可信度：第三方）
+核实日期：2026-12-30（可信度：第三方）
 来源：
 AIHOT Token羊毛：https://aihot.news/free-tokens
 厂商页面（经 AIHOT 核实）：https://www.qiniu.com/ai/free-models/conatus-2026]]></description>
